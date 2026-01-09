@@ -1,85 +1,164 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:liquido/liquido.dart';
 
 class CustomBottomNav extends StatelessWidget {
-  const CustomBottomNav({super.key});
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+  final bool liquidMode;
+
+  const CustomBottomNav({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
+    this.liquidMode = true,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Positioned(
       bottom: 24,
-      left: 24,
-      right: 24,
-      child: Center(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(70),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+      left: 0,
+      right: 0,
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _buildBackground(
             child: Container(
               height: 62,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.35),
-                borderRadius: BorderRadius.circular(70),
-                border: Border.all(
-                  color: Colors.white.withOpacity(0.1),
-                  width: 1,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _buildNavButton(Icons.home_rounded, 'Home', true),
-                  const SizedBox(width: 8),
-                  _buildNavButton(
-                    Icons.calendar_month_rounded,
-                    'Schedule',
-                    false,
-                  ),
-                  const SizedBox(width: 8),
-                  _buildNavButton(
-                    Icons.sports_motorsports_rounded,
-                    'Teams',
-                    false,
-                  ),
-                ],
+              width: 300,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // Animated Indicator
+                      AnimatedAlign(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOutCubic,
+                        alignment: _getAlignment(currentIndex),
+                        child: Container(
+                          width: constraints.maxWidth / 3,
+                          height: 54,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(70),
+                          ),
+                        ),
+                      ),
+                      // Buttons
+                      Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildNavButton(
+                            constraints,
+                            Icons.home_rounded,
+                            'Home',
+                            0,
+                          ),
+                          _buildNavButton(
+                            constraints,
+                            Icons.calendar_month_rounded,
+                            'Schedule',
+                            1,
+                          ),
+                          _buildNavButton(
+                            constraints,
+                            Icons.sports_motorsports_rounded,
+                            'Teams',
+                            2,
+                          ),
+                        ],
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBackground({required Widget child}) {
+    if (liquidMode) {
+      return Glass(
+        blurSigma: 20,
+        refractionBorder: 6.5,
+        brightnessCompensation: 0.1,
+        shape: const StadiumBorder(),
+        child: child,
+      );
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(70),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.35),
+            borderRadius: BorderRadius.circular(70),
+            border: Border.all(color: Colors.white.withOpacity(0.1), width: 0),
+          ),
+          child: child,
         ),
       ),
     );
   }
 
-  Widget _buildNavButton(IconData icon, String label, bool isActive) {
-    return Container(
-      width: 100,
-      height: 46,
-      decoration: isActive
-          ? BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(70),
-            )
-          : null,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            icon,
-            color: isActive
-                ? const Color(0xFF28D0C3)
-                : Colors.white.withOpacity(0.6),
-            size: 24,
-          ),
-          Text(
-            label,
-            style: TextStyle(
-              color: isActive ? Colors.white : Colors.white.withOpacity(0.6),
-              fontSize: 10,
-              fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+  Alignment _getAlignment(int index) {
+    switch (index) {
+      case 0:
+        return const Alignment(-1.0, 0.0);
+      case 1:
+        return const Alignment(0.0, 0.0);
+      case 2:
+        return const Alignment(1.0, 0.0);
+      default:
+        return const Alignment(-1.0, 0.0);
+    }
+  }
+
+  Widget _buildNavButton(
+    BoxConstraints constraints,
+    IconData icon,
+    String label,
+    int index,
+  ) {
+    final bool isActive = currentIndex == index;
+    return GestureDetector(
+      onTap: () => onTap(index),
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: constraints.maxWidth / 3,
+        height: 62,
+        color: Colors.transparent,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              color: isActive
+                  ? const Color(0xFF28D0C3)
+                  : Colors.white.withOpacity(0.6),
+              size: 24,
             ),
-          ),
-        ],
+            Text(
+              label,
+              style: TextStyle(
+                color: isActive ? Colors.white : Colors.white.withOpacity(0.6),
+                fontSize: 10,
+                fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
