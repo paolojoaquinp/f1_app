@@ -15,8 +15,8 @@ class CustomAppBar extends StatelessWidget {
             const GlassCircleButton(icon: Icons.arrow_back_ios_new, size: 48),
             GlassCircleButton(
               size: 48,
-              child: Image.network(
-                'http://localhost:3845/assets/552acb02bbc0d9c5c31e8f9a08a0118e14b60ea5.png',
+              child: Image.asset(
+                'assets/images/mercedes-logo.png',
                 width: 24,
                 height: 24,
               ),

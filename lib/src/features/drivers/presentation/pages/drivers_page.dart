@@ -1,4 +1,4 @@
-import 'package:f1_app/src/features/drivers/presentation/widgets/custom_app_bar.dart';
+import 'package:f1_app/src/features/home_screen/presentation/widgets/custom_app_bar.dart';
 import 'package:f1_app/src/features/home_screen/presentation/widgets/driver_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -54,10 +54,7 @@ class DriversPage extends StatelessWidget {
           Positioned.fill(
             child: Opacity(
               opacity: 0.2,
-              child: SvgPicture.network(
-                'http://localhost:3845/assets/6b8950af4fdb528de4a0681f69faaeb7169895df.svg',
-                fit: BoxFit.cover,
-              ),
+              child: SvgPicture.asset('assets/svg/car.svg', fit: BoxFit.cover),
             ),
           ),
           // Main Content

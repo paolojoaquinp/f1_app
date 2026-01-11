@@ -112,51 +112,49 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHomePage() {
-    return const SafeArea(
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 60), // Space for CustomAppBar
-            CarHeader(),
-            SizedBox(height: 24),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.0),
-              child: Text(
-                'Drivers',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Formula1',
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: 60), // Space for CustomAppBar
+          CarHeader(),
+          SizedBox(height: 24),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.0),
+            child: Text(
+              'Drivers',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                fontFamily: 'Formula1',
+              ),
+            ),
+          ),
+          SizedBox(height: 16),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: 24.0),
+            child: Row(
+              children: [
+                DriverCard(
+                  number: '63',
+                  firstName: 'George',
+                  lastName: 'Russel',
                 ),
-              ),
+                SizedBox(width: 16),
+                DriverCard(
+                  number: '12',
+                  firstName: 'Kimi',
+                  lastName: 'Antonelli',
+                ),
+              ],
             ),
-            SizedBox(height: 16),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.symmetric(horizontal: 24.0),
-              child: Row(
-                children: [
-                  DriverCard(
-                    number: '63',
-                    firstName: 'George',
-                    lastName: 'Russel',
-                  ),
-                  SizedBox(width: 16),
-                  DriverCard(
-                    number: '12',
-                    firstName: 'Kimi',
-                    lastName: 'Antonelli',
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 40),
-            StandingsCard(),
-            SizedBox(height: 120), // BottomNav spacing
-          ],
-        ),
+          ),
+          SizedBox(height: 40),
+          StandingsCard(),
+          SizedBox(height: 120), // BottomNav spacing
+        ],
       ),
     );
   }

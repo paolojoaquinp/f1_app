@@ -56,8 +56,8 @@ class CarHeader extends StatelessWidget {
               offset: const Offset(-50, 0),
               child: Transform.scale(
                 scale: 1.5,
-                child: Image.network(
-                  'http://localhost:3845/assets/904ac73f6752fc4834417dc79f1bf4d06bbb74cc.png',
+                child: Image.asset(
+                  'assets/images/car.png',
                   fit: BoxFit.contain,
                   width: double.infinity,
                 ),
