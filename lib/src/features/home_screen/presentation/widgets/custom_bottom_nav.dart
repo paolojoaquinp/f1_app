@@ -44,7 +44,7 @@ class CustomBottomNav extends StatelessWidget {
                           width: constraints.maxWidth / 3,
                           height: 54,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(70),
                           ),
                         ),
@@ -68,7 +68,7 @@ class CustomBottomNav extends StatelessWidget {
                           ),
                           _buildNavButton(
                             constraints,
-                            Icons.sports_motorsports_rounded,
+                            Icons.groups_rounded,
                             'Teams',
                             2,
                           ),
@@ -102,9 +102,12 @@ class CustomBottomNav extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.35),
+            color: Colors.black.withValues(alpha: 0.35),
             borderRadius: BorderRadius.circular(70),
-            border: Border.all(color: Colors.white.withOpacity(0.1), width: 0),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.1),
+              width: 0,
+            ),
           ),
           child: child,
         ),
@@ -146,13 +149,15 @@ class CustomBottomNav extends StatelessWidget {
               icon,
               color: isActive
                   ? const Color(0xFF28D0C3)
-                  : Colors.white.withOpacity(0.6),
+                  : Colors.white.withValues(alpha: 0.6),
               size: 24,
             ),
             Text(
               label,
               style: TextStyle(
-                color: isActive ? Colors.white : Colors.white.withOpacity(0.6),
+                color: isActive
+                    ? Colors.white
+                    : Colors.white.withValues(alpha: 0.6),
                 fontSize: 10,
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
               ),

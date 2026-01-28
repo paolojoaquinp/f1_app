@@ -1,6 +1,6 @@
 import 'package:f1_app/src/features/home_screen/presentation/widgets/custom_app_bar.dart';
 import 'package:f1_app/src/features/home_screen/presentation/widgets/custom_bottom_nav.dart';
-import 'package:f1_app/src/features/home_screen/presentation/widgets/driver_card.dart';
+import 'package:f1_app/src/features/drivers/presentation/widgets/driver_card.dart';
 import 'package:f1_app/src/features/home_screen/presentation/widgets/car_header.dart';
 import 'package:f1_app/src/features/home_screen/presentation/widgets/standings_card.dart';
 import 'package:f1_app/src/features/schedule/presentation/pages/schedule_page.dart';
@@ -138,19 +138,7 @@ class _HomeScreenState extends State<HomeScreen> {
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.symmetric(horizontal: 24.0),
             child: Row(
-              children: [
-                DriverCard(
-                  number: '63',
-                  firstName: 'George',
-                  lastName: 'Russel',
-                ),
-                SizedBox(width: 16),
-                DriverCard(
-                  number: '12',
-                  firstName: 'Kimi',
-                  lastName: 'Antonelli',
-                ),
-              ],
+              children: [DriverCard(), SizedBox(width: 16), DriverCard()],
             ),
           ),
           SizedBox(height: 40),

@@ -22,7 +22,7 @@ class CarHeader extends StatelessWidget {
                 boxShadow: [
                   BoxShadow(
                     // color: Colors.red.withOpacity(0.9),
-                    color: const Color(0xFF28D0C3).withOpacity(0.7),
+                    color: const Color(0xFF28D0C3).withValues(alpha: 0.7),
                     blurRadius: 100,
                     spreadRadius: 20,
                   ),
