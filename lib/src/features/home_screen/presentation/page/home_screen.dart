@@ -3,6 +3,8 @@ import 'package:f1_app/src/features/home_screen/presentation/widgets/custom_bott
 import 'package:f1_app/src/features/home_screen/presentation/widgets/driver_card.dart';
 import 'package:f1_app/src/features/home_screen/presentation/widgets/car_header.dart';
 import 'package:f1_app/src/features/home_screen/presentation/widgets/standings_card.dart';
+import 'package:f1_app/src/features/schedule/presentation/pages/schedule_page.dart';
+import 'package:f1_app/src/features/teams/presentation/pages/teams_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -34,8 +36,8 @@ class _HomeScreenState extends State<HomeScreen> {
             index: _currentIndex,
             children: [
               _buildHomePage(),
-              _buildPlaceholderPage('Schedule Page'),
-              _buildPlaceholderPage('Teams Page'),
+              const RaceSchedulePage(),
+              const TeamsPage(),
             ],
           ),
 
@@ -69,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF28D0C3).withOpacity(0.4),
+                  color: const Color(0xFF28D0C3).withValues(alpha: 0.4),
                   blurRadius: 150,
                   spreadRadius: 50,
                 ),
@@ -87,7 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF28D0C3).withOpacity(0.4),
+                  color: const Color(0xFF28D0C3).withValues(alpha: 0.4),
                   blurRadius: 150,
                   spreadRadius: 50,
                 ),
@@ -155,15 +157,6 @@ class _HomeScreenState extends State<HomeScreen> {
           StandingsCard(),
           SizedBox(height: 120), // BottomNav spacing
         ],
-      ),
-    );
-  }
-
-  Widget _buildPlaceholderPage(String title) {
-    return Center(
-      child: Text(
-        title,
-        style: const TextStyle(color: Colors.white, fontSize: 24),
       ),
     );
   }
